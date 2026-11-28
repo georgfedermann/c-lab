@@ -1,6 +1,6 @@
 declare -i TR_FAILED=0
 
-function run_test() {
+run_test() {
   local test_case="${1:-Test Case}"
   local input="$2"
   local expected_output="$3"
@@ -51,11 +51,11 @@ function run_test() {
   ((test_passed))
 }
 
-function report_failed() {
+report_failed() {
   ((++TR_FAILED))
 }
 
-function report_results() {
+report_results() {
   printf 'Number of failing tests: %d\n' $TR_FAILED
   return $((TR_FAILED))
 }
