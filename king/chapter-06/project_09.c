@@ -24,7 +24,7 @@ static bool discard_line() {
   return ch != EOF;
 }
 
-static double read_double(const char *prompt, double *result) {
+static bool read_double(const char *prompt, double *result) {
   double value;
   for (;;) {
     fputs(prompt, stdout);
@@ -43,7 +43,7 @@ static double read_double(const char *prompt, double *result) {
   }
 }
 
-static double read_int(const char *prompt, int *result) {
+static bool read_int(const char *prompt, int *result) {
   int value;
   for (;;) {
     fputs(prompt, stdout);
