@@ -17,7 +17,7 @@
 #define ERROR_BAD_INPUT_INT                                                    \
   "ERROR: bad input - expected nonnegative integer number\n"
 
-static bool discard_line() {
+static bool discard_line(void) {
   int ch = 0;
   while ((ch = getchar()) != '\n' && ch != EOF)
     ;
@@ -63,10 +63,46 @@ static bool read_int(const char *prompt, int *result) {
   }
 }
 
+static void print_ordinal(const int number) {
+  if (number >= 1 && number <= 3) {
+    switch (number) {
+    case 1:
+      printf("first");
+      break;
+    case 2:
+      printf("second");
+      break;
+    case 3:
+      printf("third");
+      break;
+    }
+    return;
+  }
+
+  int last_digit = number % 10;
+  int last_two = number % 100;
+  const char *suffix = "th";
+
+  if (last_two < 11 || last_two > 13) {
+    switch (last_digit) {
+    case 1:
+      suffix = "st";
+      break;
+    case 2:
+      suffix = "nd";
+      break;
+    case 3:
+      suffix = "rd";
+      break;
+    }
+  }
+  printf("%d%s", number, suffix);
+}
+
 int main(void) {
   double amount, rate, monthly_payment;
   int number_of_payments;
-  int i, digit;
+  int i;
 
   if (!read_double(ENTER_LOAN, &amount))
     return EXIT_FAILURE;
@@ -89,49 +125,8 @@ int main(void) {
   for (i = 1; i <= number_of_payments; i++) {
     amount = amount * (1 + rate / 100.0 / 12) - monthly_payment;
     printf("Balance remaining after ");
-    switch (i) {
-    case 1:
-      printf("first ");
-      break;
-    case 2:
-      printf("second ");
-      break;
-    case 3:
-      printf("third ");
-      break;
-    default:
-      printf("%d", i);
-      digit = i % 100;
-      switch (digit) {
-      case 11:
-        printf("th ");
-        break;
-      case 12:
-        printf("th ");
-        break;
-      case 13:
-        printf("th ");
-        break;
-      default:
-        digit = i % 10;
-        switch (digit) {
-        case 1:
-          printf("st ");
-          break;
-        case 2:
-          printf("nd ");
-          break;
-        case 3:
-          printf("rd ");
-          break;
-        default:
-          printf("th ");
-          break;
-        }
-      }
-      break;
-    }
-    printf("payment: $%.2f\n", amount);
+    print_ordinal(i);
+    printf(" payment: $%.2f\n", amount);
   }
 
   return EXIT_SUCCESS;
