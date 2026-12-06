@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
+shopt -s patsub_replacement
 
 # Test-Framework plumbing
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")"  && pwd)"
@@ -108,6 +109,32 @@ EOF
 read -r -d '' output_test_05 <<'EOF' || true
 EOF
 
+read -r -d '' input_test_07 <<'EOF' || true
+20000
+razulpatuff
+6.0
+386.66
+3
+EOF
+
+read -r -d '' input_test_08 <<'EOF' || true
+20000
+6.0
+razulpatuff
+386.66
+3
+EOF
+
+read -r -d '' input_test_09 <<'EOF' || true
+20000
+6.0
+386.66
+razulpatuff
+3
+EOF
+
+
+
 # ======================================== Happy path Tests
 # King's defining example
 run_test "test_01 King's example" "$input_test_01_king" "${output_prompting_block}${output_test_01_king}" 0 || report_failed
@@ -118,9 +145,19 @@ run_test "test_04 recover from string input" "$input_test_04" \
             0 "ERROR: bad input - expected floating point number" \
             || report_failed
 run_test "test_05 0 payments" "$input_test_05" "${output_prompting_block%$'\n'}" 0 || report_failed
+run_test "test_07 recover on rate input" \
+            "$input_test_07" "${output_prompting_block/Enter interest rate: /&&}$output_test_01_king" \
+            0 "ERROR: bad input - expected floating point number" || report_failed
+run_test "test_08 recover on payment input" \
+            "$input_test_08" "${output_prompting_block/Enter monthly payment: /&&}$output_test_01_king" \
+            0 "ERROR: bad input - expected floating point number" || report_failed
+run_test "test_09 recover on number of payments input" \
+            "${input_test_09}" "${output_prompting_block/Enter number of payments: /&&}$output_test_01_king" \
+            0 "ERROR: bad input - expected nonnegative integer number" || report_failed
 
 # ======================================== Negative Tests
 # User presses Ctrl-d on amount prompt
 run_test "test_03 CTRL-D on amount prompt" "$input_test_03" "Enter amount of loan: " 1 || report_failed
+run_test "test_06 CTRL-D on rate prompt" $'20000\n' "Enter amount of loan: Enter interest rate: " 1 || report_failed
 
 report_results

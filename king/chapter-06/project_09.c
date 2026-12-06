@@ -15,7 +15,7 @@
 #define ERROR_BAD_INPUT_DOUBLE                                                 \
   "ERROR: bad input - expected floating point number\n"
 #define ERROR_BAD_INPUT_INT                                                    \
-  "ERROR: bad input - expected positive integer number\n"
+  "ERROR: bad input - expected nonnegative integer number\n"
 
 static bool discard_line() {
   int ch = 0;
