@@ -122,10 +122,10 @@ int main(void) {
   // When the rate calculation is executed,
   // amount, rate and monthly_payment contain a nonnegative double value
   // and number_of_payments contains an int value >= 0
-  for (i = 1; i <= number_of_payments; i++) {
+  for (i = 0; i < number_of_payments; i++) {
     amount = amount * (1 + rate / 100.0 / 12) - monthly_payment;
     printf("Balance remaining after ");
-    print_ordinal(i);
+    print_ordinal(i + 1);
     printf(" payment: $%.2f\n", amount);
   }
 
