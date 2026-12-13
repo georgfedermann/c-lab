@@ -83,7 +83,9 @@ int main(void) {
     // When date is processed it is established that year, month and day were
     // filled with sensible values
     if (!min_date_initialized) {
-      min_year = year, min_month = month, min_day = day;
+      min_year = year;
+      min_month = month;
+      min_day = day;
       min_date_initialized = true;
     }
 
